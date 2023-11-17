@@ -53,3 +53,22 @@ spec:
       port: 8000
       targetPort: 8000
 ```
+
+## Routes
+
+```yaml
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: fastapiwebhook-blue
+  namespace: bitroid-dev
+  labels: {}
+spec:
+  to:
+    kind: Service
+    name: fastapiwebhook-blue
+  tls: {}
+  path: /
+  port:
+    targetPort: 8000
+```
