@@ -36,3 +36,20 @@ spec:
       maxUnavailable: 25%
   paused: false
 ```
+
+## Service
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapiwebhook-blue
+  namespace: bitroid-dev
+spec:
+  selector:
+    app: fastapiwebhook-blue
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+```
